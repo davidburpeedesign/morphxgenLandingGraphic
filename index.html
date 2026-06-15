@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MorphXGen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000810;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+    }
+
+    #ui {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+      animation: fadeIn 2.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    #wordmark {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      mix-blend-mode: screen;
+      text-shadow:
+        0 0 40px rgba(0, 200, 255, 0.7),
+        0 0 100px rgba(0, 80, 200, 0.4);
+    }
+
+    #tagline {
+      margin-top: 1rem;
+      font-size: clamp(0.65rem, 1.6vw, 0.95rem);
+      font-weight: 300;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      color: rgba(80, 200, 255, 0.65);
+    }
+
+    #hint {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: rgba(255, 255, 255, 0.18);
+      text-transform: uppercase;
+      pointer-events: none;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="wordmark">MorphXGen</div>
+    <div id="tagline">Interactive Prototype</div>
+  </div>
+  <div id="hint">Move cursor to explore</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
