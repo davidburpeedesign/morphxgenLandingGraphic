@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(cmd /c \"winget --version\")",
+      "Bash(cmd /c \"winget search nodejs\")"
+    ]
+  }
+}
